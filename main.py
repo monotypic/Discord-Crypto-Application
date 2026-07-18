@@ -1,14 +1,9 @@
 import discord; from discord.ext import commands; import config; import asyncio; from pathlib import Path
-
 intents = discord.Intents.default(); intents.message_content = True; intents.guilds = True; intents.dm_messages = True
-
 bot = commands.Bot(command_prefix="/", intents=intents)
-
 @bot.event
 async def on_ready():
     print(f"Bot logged in as {bot.user}"); print(f"Status: {config.BOT_STATUS}")
-    
-    # Set bot status
     activity = discord.Activity(type=discord.ActivityType.watching, name=config.BOT_STATUS)
     await bot.change_presence(activity=activity)
     
